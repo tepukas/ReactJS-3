@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import UserCard from './components/UserCard';
+import SearchBar from './components/SearchBar';
 
 function App() {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [search, setSearch] = useState('');
 
     useEffect(() => {
         fetch('/users.json')
@@ -25,6 +27,14 @@ function App() {
             });
     }, []);
 
+    function onSearchChange(value) {
+        setSearch(value);
+    }
+
+    const filteredUsers = users.filter(user =>
+        user.name.toLowerCase().includes(search.toLowerCase())
+    );
+
     return (
         <main className="container">
             <h1>Naudotojų katalogas</h1>
@@ -33,9 +43,10 @@ function App() {
             {error && <p>{error}</p>}
             {!loading && !error && (
                 <>
-                    <p>Naudotojų skaičius: {users.length}</p>
+                    <SearchBar search={search} onSearchChange={onSearchChange} />
+                    <p>Naudotojų skaičius: {filteredUsers.length}</p>
                     <div className="user-list">
-                        {users.map(user => (
+                        {filteredUsers.map(user => (
                             <UserCard key={user.id} user={user} />
                         ))}
                     </div>
