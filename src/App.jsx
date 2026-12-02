@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import UserCard from './components/UserCard';
 import SearchBar from './components/SearchBar';
 
@@ -31,9 +31,11 @@ function App() {
         setSearch(value);
     }
 
-    const filteredUsers = users.filter(user =>
-        user.name.toLowerCase().includes(search.toLowerCase())
-    );
+    const filteredUsers = useMemo(() => {
+        return users.filter(user =>
+            user.name.toLowerCase().includes(search.toLowerCase())
+        );
+    }, [users, search]);
 
     return (
         <main className="container">
