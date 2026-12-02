@@ -12,3 +12,21 @@ body {
 h1 {
   margin-bottom: 10px;
 }
+.user-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+}
+.user-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+}
+.user-card h3 {
+  margin: 0 0 10px;
+}
+.user-card p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
