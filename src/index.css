@@ -12,13 +12,31 @@ body {
 h1 {
   margin-bottom: 10px;
 }
+.search-bar {
+  display: flex;
+  gap: 10px;
+}
 .search-input {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 12px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 6px;
+}
+.search-bar button {
+  padding: 12px 20px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.search-bar button:hover {
+  background-color: #555;
 }
 .user-list {
   display: grid;

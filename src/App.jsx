@@ -45,6 +45,7 @@ function App() {
                 <>
                     <SearchBar search={search} onSearchChange={onSearchChange} />
                     <p>Naudotojų skaičius: {filteredUsers.length}</p>
+                    {filteredUsers.length === 0 && <p>Naudotojų nerasta</p>}
                     <div className="user-list">
                         {filteredUsers.map(user => (
                             <UserCard key={user.id} user={user} />
