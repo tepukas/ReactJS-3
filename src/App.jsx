@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import UserCard from './components/UserCard';
 import SearchBar from './components/SearchBar';
 
@@ -27,9 +27,9 @@ function App() {
             });
     }, []);
 
-    function onSearchChange(value) {
+    const onSearchChange = useCallback(value => {
         setSearch(value);
-    }
+    }, []);
 
     const filteredUsers = useMemo(() => {
         return users.filter(user =>
