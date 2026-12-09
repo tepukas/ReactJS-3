@@ -1,3 +1,5 @@
+import React from 'react';
+
 function UserCard({ user }) {
     return (
         <div className="user-card">
@@ -7,4 +9,4 @@ function UserCard({ user }) {
         </div>
     );
 }
-export default UserCard;
+export default React.memo(UserCard);
